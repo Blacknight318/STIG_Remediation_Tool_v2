@@ -1,46 +1,28 @@
 # STIG Remediation Tool v2
 
-A standalone, offline browser tool for reviewing CKLB files, enriching findings with optional XCCDF benchmark data, and producing reviewable remediation artifacts for Cisco IOS environments.
+This is the last v2 build from before per-device CKLB answer-file generation was added. It is a standalone, offline browser tool for reviewing CKLB findings, optionally enriching them with XCCDF benchmark data, and building reviewable Cisco IOS remediation artifacts.
 
-## Included application
+## Run it
 
-Open `STIG CKLB Remediation Analysis v2 - Answer Files.html` directly in a current desktop browser. No web server, network access, account, or package installation is required.
+Open `STIG CKLB Remediation Analysis v2.html` directly in a current desktop browser. No server, network access, account, Node.js installation, or package installation is required.
 
-## What it does
+## Capabilities
 
-- Imports one or more CKLB files, or a folder of CKLB files.
-- Filters Open and optionally Not Reviewed findings.
-- Extracts affected IP addresses and host names from checklist target data.
-- Optionally imports matching XCCDF XML benchmarks to show official rule metadata, discussion, and fix text.
-- Exports finding summaries, full finding details, read errors, remediation coverage, and group definitions.
-- Creates named remediation groups from selected findings and approved Cisco IOS configuration.
-- Exports reviewable Ansible bundles with inventory, configuration, playbooks, collection requirements, and a credential-vault template.
-- Generates per-device CKLB answer files by appending one approved response to selected findings while preserving source finding status and source files.
+- Import CKLB files individually or from a selected folder.
+- Filter Open and optionally Not Reviewed findings.
+- Extract affected IP addresses and host names from checklist target data.
+- Optionally import one or more matching XCCDF benchmark XML files for official rule titles, severity, descriptions, fix text, and benchmark-group paths.
+- Export finding summary, full finding-detail, read-error, coverage, and remediation-group files.
+- Create remediation groups from selected findings and approved Cisco IOS configuration.
+- Export reviewable remediation bundles containing inventory, Cisco IOS configuration, Ansible playbooks, collection requirements, and a vault template.
 
-## Use
+## Security and review
 
-1. Download and extract the ZIP.
-2. Open `STIG CKLB Remediation Analysis v2 - Answer Files.html` in a modern desktop browser.
-3. Choose CKLB files or a folder.
-4. Optionally import the matching official XCCDF benchmark XML.
-5. Review the findings and select only the findings that belong together.
-6. For remediation bundles, enter an approved Cisco IOS configuration and optional post-change verification commands, then create and download a group.
-7. For answer files, select findings, paste an approved response, and download the generated per-device CKLB answer-file ZIP.
+- The tool does not connect to a switch or upload imported data.
+- It generates artifacts only; review every inventory, configuration, and playbook before operational use.
+- The optional credential-fallback bundle may include plaintext `vars/vault.yml` when credentials are entered. Encrypt it with `ansible-vault` before storage or use.
+- This build intentionally has no CKLB answer-file panel or answer-file ZIP export.
 
-## Safety and handling
+## Package metadata
 
-- The application does not connect to switches or send imported CKLB/XCCDF data over the network.
-- Source CKLB files are not modified; output is downloaded as new files.
-- Review generated inventories, configuration, playbooks, answer-file manifests, and CKLB output before any operational or compliance use.
-- Do not enter credentials unless you deliberately need the optional credential-fallback bundle. If used, generated `vars/vault.yml` contains plaintext credentials and must be encrypted with `ansible-vault` before storage or use.
-- Generated Cisco IOS content is an operator-supplied proposal, not an automatically validated remediation.
-
-## Node metadata
-
-The tool has no runtime Node.js dependencies. `package.json` and `package-lock.json` are included only as package metadata for source-control and tooling workflows; `npm install` is not required to run the application.
-
-## Contents
-
-- `STIG CKLB Remediation Analysis v2 - Answer Files.html` — the standalone application.
-- `README.md` — this guide.
-- `package.json` and `package-lock.json` — dependency-free package metadata.
+`package.json` and `package-lock.json` are dependency-free metadata for source-control/tooling workflows. They are not required to open or use the standalone HTML tool.

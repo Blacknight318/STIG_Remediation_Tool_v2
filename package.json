@@ -1,8 +1,8 @@
 {
-  "name": "stig-remediation-tool-v2",
+  "name": "stig-remediation-tool-v2-pre-answer-files",
   "version": "2.0.0",
   "private": true,
-  "description": "Standalone offline CKLB and XCCDF remediation analysis tool.",
+  "description": "Standalone offline CKLB and XCCDF remediation analysis tool, pre-answer-files build.",
   "license": "UNLICENSED",
   "engines": {
     "node": ">=18"
