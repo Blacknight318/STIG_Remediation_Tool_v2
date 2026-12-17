@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title">
+  <title id="title">STIG Remediation Tool</title>
+  <rect width="64" height="64" rx="12" fill="#18212c"/>
+  <path d="M32 8 51 15v14c0 13-8.2 22.5-19 27C21.2 51.5 13 42 13 29V15L32 8Z" fill="#17344b" stroke="#54b8ff" stroke-width="3"/>
+  <path d="m22 32 6 6 14-15" fill="none" stroke="#63d59e" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/>
+</svg>

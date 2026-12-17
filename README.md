@@ -23,6 +23,13 @@ Open `STIG CKLB Remediation Analysis v2.html` directly in a current desktop brow
 - The optional credential-fallback bundle may include plaintext `vars/vault.yml` when credentials are entered. Encrypt it with `ansible-vault` before storage or use.
 - This build intentionally has no CKLB answer-file panel or answer-file ZIP export.
 
+## GitHub Pages and scanning
+
+- `docs/` is the GitHub Pages publish root. Its `index.html` is the static application copy and includes the SVG favicon.
+- `.github/workflows/pages.yml` deploys `docs/` through GitHub Pages Actions. In repository Settings → Pages, select **GitHub Actions** as the source before the first deployment.
+- `.github/workflows/code-scanning.yml` runs CodeQL for JavaScript/TypeScript and GitHub Actions workflows on pushes, pull requests, a weekly schedule, and manual dispatches.
+- CodeQL does not support WebAssembly as a semantic-analysis language. The same workflow therefore validates every tracked `docs/**/*.wasm` binary with Bytecode Alliance `wasm-tools`; the current build includes no WebAssembly binaries.
+
 ## Package metadata
 
 `package.json` and `package-lock.json` are dependency-free metadata for source-control/tooling workflows. They are not required to open or use the standalone HTML tool.
