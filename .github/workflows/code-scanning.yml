@@ -51,4 +51,4 @@ jobs:
         with:
           version: '1.259.0'
       - name: Validate tracked WebAssembly modules
-        run: ./scripts/validate-wasm.sh
+        run: bash scripts/validate-wasm.sh
