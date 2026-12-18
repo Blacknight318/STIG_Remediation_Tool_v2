@@ -6,6 +6,8 @@ This is the last v2 build from before per-device CKLB answer-file generation was
 
 Open `STIG CKLB Remediation Analysis v2.html` directly in a current desktop browser. No server, network access, account, Node.js installation, or package installation is required.
 
+A hosted copy is available at [STIG Remediation Tool v2 on GitHub Pages](https://blacknight318.github.io/STIG_Remediation_Tool_v2/).
+
 ## Capabilities
 
 - Import CKLB files individually or from a selected folder.
